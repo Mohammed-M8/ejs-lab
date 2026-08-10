@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+</head>
+
+<body>
+    <%- include('./partials/nav.ejs')%>
+        <h1>Full Menu</h1>
+        <% const mains=menu.filter(m=>m.category==="mains")
+            const desserts=menu.filter(m=>m.category==="desserts")
+            const sides=menu.filter(m=>m.category==="sides")
+            %>
+
+            <h2>Mains</h2>
+            <% mains.forEach(m=>{ %>
+                <h3>
+                    <%= m.name %>
+                </h3>
+                <p>
+                    <%= m.price %><br>
+                        <%= m.rating %><br>
+                            <%= m.details %><br>
+                </p>
+                <% }) %>
+                    <h2>Desserts</h2>
+                    <% desserts.forEach(m=>{ %>
+                        <h3>
+                            <%= m.name %>
+                        </h3>
+                        <p>
+                            <%= m.price %><br>
+                                <%= m.rating %><br>
+                                    <%= m.details %><br>
+                        </p>
+                        <% }) %>
+                            <h2>Sides</h2>
+                            <% sides.forEach(m=>{ %>
+                                <h3>
+                                    <%= m.name %>
+                                </h3>
+                                <p>
+                                    <%= m.price %><br>
+                                        <%= m.rating %><br>
+                                            <%= m.details %><br>
+                                </p>
+                                <% }) %>
+</body>
+
+</html>
